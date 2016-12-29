@@ -1,5 +1,3 @@
-# Local Development
-
 ## Setup
 
 > **Note:** until the containers in the 'containers' repository are in a public docker registry, you'll need to build them locally.

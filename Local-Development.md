@@ -27,18 +27,45 @@ cd code
 ./scripts/dev.sh --bootstrap # Builds and starts containers
 ```
 
+**4. Hosts**
+
+Add the following line to your `/etc/hosts` (or equivalent)
+
+```
+127.0.0.1 devapi.timetab.io dev.timetab.io coverage.timetab.io showcase.timetab.io
+```
+
+**5. Configuration**
+
+> **TODO**
+
 
 ## Tools
 
 ### ./scripts/dev.sh
 
-This script manages the docker containers and helps with elasticsearch and postgres.
+This script is used during development to orchestrate the docker containers and manage elasticsearch, postgres and redis.
 
-To get a full list of all commands run 
-`./scripts/dev.sh --help`
+```
+Usage: ./scripts/dev.sh OPTION [...OPTIONS]
+
+Options:
+--help             Show this help
+--stop             Stops all containers
+--start            Starts all containers
+--restarts         Restarts all containers
+--worker           Restarts worker
+--build            Builds dev containers
+--reset-elastic    Resets elasticsearch
+--schema           Bootstraps schemas (elastic, postgres)
+--patch            Apply SQL patches
+--bootstrap        Shortcut for (--build, --schema and --restart)
+--cleanup          Deletes sessions, tokens
+```
+
+#### .devrc
 
 `dev.sh` supports the loading of an rc-file named `.devrc` located in the repository root.
-
 Currently `.devrc` only supports setting the amount of worker instances:
 
 ```bash

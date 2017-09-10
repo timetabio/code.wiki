@@ -23,6 +23,7 @@ git clone git@github.com:timetabio/containers.git
 **3. First start**
 ```bash
 cd code
+./scripts/setup.sh # clones config repository
 ./scripts/dev.sh --build # Builds containers
 ./scripts/rake.sh # Builds autoloaders, css, js...
 ./scripts/dev.sh --bootstrap # Starts & bootstraps containers
